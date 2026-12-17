@@ -22,6 +22,8 @@ public class GameManager : MonoBehaviour
     public int winScoreEasy = 20;
     public int winScoreHard = 40;
 
+    private bool hasStarted = false;
+
     void Start()
     {
         witchScript.enabled = false;
@@ -34,7 +36,7 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (!hasStarted && Input.GetKeyDown(KeyCode.Space))
         {
             StartGame();
         }
@@ -42,6 +44,7 @@ public class GameManager : MonoBehaviour
 
     public void StartGame()
     {
+        hasStarted = true;
         startMenu.SetActive(false);
         witchScript.enabled = true;
         pipeSpawnerScript.enabled = true;
