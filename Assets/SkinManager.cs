@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using UnityEditor;
 
 
 public class SkinManager : MonoBehaviour
@@ -39,7 +38,7 @@ public class SkinManager : MonoBehaviour
     public void BackOption()
     {
         selectedSkin = selectedSkin - 1;
-        if (selectedSkin > 0)
+        if (selectedSkin < 0)
         {
             selectedSkin = skin.Count - 1;
         }
@@ -49,8 +48,9 @@ public class SkinManager : MonoBehaviour
     public void GamePlay()
     {
 
-        PrefabUtility.SaveAsPrefabAsset(playerskin, "Assest.Witch.prefab");
-        SceneManager.LoadScene("The Flappy Witch");
+        PlayerPrefs.SetInt("SelectedCharacter", selectedSkin);
+        PlayerPrefs.Save();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
 
     }
 
