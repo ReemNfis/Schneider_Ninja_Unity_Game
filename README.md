@@ -44,7 +44,7 @@ Guide the Schneider Ninja through obstacles, collect coins, and survive as long 
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/ReemNfis/schneider-ninja.git
+   git clone https://github.com/ReemNfis/Schneider_Ninja_Unity_Game.git
    ```
 2. Open the project in **Unity Hub**
 3. Select the correct Unity version
